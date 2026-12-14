@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRASARA — Sistem Peminjaman Fasilitas Program Studi Sistem Informasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- CATATAN ASET GAMBAR: Letakkan hero-bg.jpg (1920x1080) dan facility-1.jpg s/d facility-6.jpg (1920x1080) di dalam folder assets/ -->
+
+  <!-- 1. Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda PRASARA">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </span>
+        <div class="brand-stack">
+          <span class="brand-text">PRASARA</span>
+          <span class="brand-sub">Sistem Peminjaman Fasilitas Program Studi Sistem Informasi</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active" data-nav="beranda">Beranda</a>
+        <a href="#katalog-fasilitas" class="nav-link" data-nav="katalog-fasilitas">Katalog Fasilitas</a>
+        <a href="#formulir-peminjaman" class="nav-link" data-nav="formulir-peminjaman">Formulir Peminjaman</a>
+        <a href="#ringkasan-pengajuan" class="nav-link" data-nav="ringkasan-pengajuan">Ringkasan Pengajuan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section (1920x1080 Background Ready) + Facility Summary Strip -->
+    <section id="beranda" class="hero-section">
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="container hero-wrapper">
+        <div class="hero-content">
+          <div class="hero-left">
+            <div class="hero-sublabel">RUANG DISKUSI &bull; LABORATORIUM KOMPUTER &bull; PERANGKAT PROYEKTOR</div>
+            <h1 class="hero-title">PRASARA</h1>
+            <p class="hero-tagline">Sistem Peminjaman Fasilitas Program Studi Sistem Informasi</p>
+          </div>
+
+          <div class="hero-right">
+            <p class="hero-desc">
+              Platform terpadu untuk memeriksa ketersediaan Ruang Diskusi, Laboratorium Komputer, dan Perangkat Proyektor secara langsung sebelum mengajukan jadwal peminjaman.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#formulir-peminjaman" class="btn btn-mint">Ajukan Peminjaman</a>
+              <a href="#katalog-fasilitas" class="btn btn-glass">Lihat Katalog</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Card Translucent Facility Summary Strip -->
+        <div class="hero-summary-strip" aria-label="Ringkasan Fasilitas Kampus">
+          <div class="hero-stat-card">
+            <span class="hero-stat-label">Total Fasilitas</span>
+            <strong class="hero-stat-value mono-field" id="hero-total-facilities">6 Fasilitas</strong>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-label">Unit Tersedia</span>
+            <strong class="hero-stat-value mono-field accent-mint" id="hero-available-units">5 Tersedia</strong>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-label">Kategori Layanan</span>
+            <strong class="hero-stat-value">Ruang Diskusi, Lab &amp; Proyektor</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Katalog Fasilitas -->
+    <section id="katalog-fasilitas" class="catalog-section">
+      <div class="container">
+        <div class="catalog-top-row">
+          <div>
+            <h2 class="section-heading">KATALOG FASILITAS</h2>
+            <p class="section-sub">Pilih tanggal pengecekan jadwal, saring kategori atau status, lalu pilih fasilitas yang dibutuhkan.</p>
+          </div>
+
+          <div class="date-picker-wrap">
+            <label for="catalog-date" class="date-label">Cek Tanggal</label>
+            <input type="date" id="catalog-date" class="date-input" aria-label="Cek Tanggal Ketersediaan" />
+          </div>
+        </div>
+
+        <!-- Search & Dual Filters (Category + Status) -->
+        <div class="filter-bar">
+          <div class="catalog-search-wrap">
+            <svg class="search-icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="catalog-search"
+              class="catalog-search-input"
+              placeholder="Cari nama fasilitas atau deskripsi..."
+              aria-label="Cari nama fasilitas atau deskripsi"
+            />
+          </div>
+
+          <div class="filter-groups">
+            <div class="filter-pills" role="group" aria-label="Filter Kategori">
+              <button type="button" class="pill-btn active" data-category="Semua">Semua</button>
+              <button type="button" class="pill-btn" data-category="Laboratorium">Laboratorium</button>
+              <button type="button" class="pill-btn" data-category="Proyektor">Proyektor</button>
+              <button type="button" class="pill-btn" data-category="Ruang Diskusi">Ruang Diskusi</button>
+            </div>
+
+            <div class="status-pills" role="group" aria-label="Filter Status">
+              <button type="button" class="status-filter-btn active" data-status="Semua Status">Semua Status</button>
+              <button type="button" class="status-filter-btn" data-status="Tersedia">Tersedia</button>
+              <button type="button" class="status-filter-btn" data-status="Terjadwal">Terjadwal</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Facility Grid -->
+        <div class="facility-grid" id="facility-grid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="catalog-empty" hidden>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#94A8A3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <h3>Fasilitas tidak ditemukan</h3>
+          <p>Tidak ada fasilitas yang cocok dengan kata kunci pencarian atau filter yang dipilih.</p>
+          <button type="button" class="btn btn-glass" id="btn-reset-filter">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Formulir Peminjaman (2-Column Checkout Layout) -->
+    <section id="formulir-peminjaman" class="form-section">
+      <div class="checkout-container">
+        <div class="form-header">
+          <h2 class="section-heading">FORMULIR PEMINJAMAN</h2>
+          <p class="section-sub">Lengkapi seluruh kolom pengajuan dengan benar. Sistem akan memvalidasi data sebelum pengajuan disimpan.</p>
+        </div>
+
+        <div class="checkout-workspace">
+          <!-- Left Column (62%) -->
+          <form id="booking-form" class="form-card" novalidate>
+            <div class="form-card-head">
+              <h3>Data Pengajuan Peminjaman</h3>
+              <span>Seluruh kolom bertanda wajib diisi</span>
+            </div>
+
+            <!-- Row 1: Nama Peminjam + NIM -->
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="input-name" class="form-label">Nama Peminjam</label>
+                <input
+                  type="text"
+                  id="input-name"
+                  class="form-control"
+                  placeholder="Contoh: Nadia Kusuma Wardani"
+                  required
+                />
+                <span class="field-error" id="err-name" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <div class="label-split">
+                  <label for="input-nim" class="form-label">NIM</label>
+                  <span class="nim-badge" id="nim-helper">0/12 digit</span>
+                </div>
+                <input
+                  type="text"
+                  id="input-nim"
+                  class="form-control mono-field"
+                  inputmode="numeric"
+                  maxlength="12"
+                  placeholder="10–12 digit angka"
+                  required
+                />
+                <span class="field-error" id="err-nim" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Row 2: Pilihan Fasilitas + Tanggal Peminjaman -->
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="input-facility" class="form-label">Pilihan Fasilitas</label>
+                <select id="input-facility" class="form-control" required></select>
+                <span class="field-error" id="err-facility" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-date" class="form-label">Tanggal Peminjaman</label>
+                <input type="date" id="input-date" class="form-control mono-field" required />
+                <span class="field-error" id="err-date" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Row 3: Waktu Peminjaman -->
+            <div class="unified-time-box">
+              <div class="time-box-head">
+                <span class="form-label">Waktu Peminjaman (07:00 – 18:00 WIB)</span>
+                <span class="duration-badge" id="duration-badge">Durasi: 2 Jam</span>
+              </div>
+              <div class="time-grid">
+                <div>
+                  <label for="input-start" class="sub-label">Jam Mulai</label>
+                  <input type="time" id="input-start" class="form-control mono-field" value="09:00" required />
+                </div>
+                <div>
+                  <label for="input-end" class="sub-label">Jam Selesai</label>
+                  <input type="time" id="input-end" class="form-control mono-field" value="11:00" required />
+                </div>
+              </div>
+              <span class="field-error" id="err-time" role="alert"></span>
+            </div>
+
+            <!-- Inline Conflict Banner -->
+            <div class="conflict-banner" id="conflict-banner" hidden role="alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="conflict-text"></span>
+            </div>
+
+            <!-- Row 4: Keperluan -->
+            <div class="form-group">
+              <label for="input-purpose" class="form-label">Keperluan</label>
+              <div class="quick-chips" aria-label="Pilihan Cepat Keperluan">
+                <button type="button" class="chip-btn" data-chip="Perkuliahan">Perkuliahan</button>
+                <button type="button" class="chip-btn" data-chip="Praktikum">Praktikum</button>
+                <button type="button" class="chip-btn" data-chip="Diskusi Kelompok">Diskusi Kelompok</button>
+                <button type="button" class="chip-btn" data-chip="Kegiatan Mahasiswa">Kegiatan Mahasiswa</button>
+              </div>
+              <textarea
+                id="input-purpose"
+                class="form-control form-textarea"
+                rows="3"
+                placeholder="Tuliskan kegiatan akademik, mata kuliah, atau agenda diskusi (minimal 10 karakter)..."
+                required
+              ></textarea>
+              <span class="field-error" id="err-purpose" role="alert"></span>
+            </div>
+          </form>
+
+          <!-- Right Column (38%): Live Ticket Preview + Submit Button -->
+          <aside class="summary-ticket" aria-label="Pratinjau Pengajuan">
+            <div class="summary-head">
+              <span class="summary-kicker">PRATINJAU PENGAJUAN</span>
+              <h3 class="summary-facility-name" id="summary-facility-name">-</h3>
+              <div class="summary-facility-meta" id="summary-facility-meta">-</div>
+            </div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span class="summary-label">Nama Peminjam</span>
+                <span class="summary-value muted" id="summary-borrower">Belum diisi</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">NIM</span>
+                <span class="summary-value mono-field muted" id="summary-nim">-</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Tanggal</span>
+                <span class="summary-value mono-field" id="summary-date">-</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Waktu</span>
+                <span class="summary-value mono-field" id="summary-time">-</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Durasi</span>
+                <span class="summary-value mono-field" id="summary-duration">-</span>
+              </div>
+            </div>
+
+            <div class="summary-rules">
+              <div class="summary-rules-title">Ketentuan Peminjaman</div>
+              <ol>
+                <li>Wajib menunjukkan KTM aktif saat pengambilan kunci atau unit di loket.</li>
+                <li>Pengembalian unit paling lambat 15 menit setelah jam selesai berakhir.</li>
+                <li>Menjaga kebersihan ruang serta keutuhan kabel dan aksesori perangkat.</li>
+              </ol>
+            </div>
+
+            <button type="submit" form="booking-form" class="btn-mint-submit" id="btn-submit">
+              <span>Ajukan Peminjaman</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interaksi Data: On-Page Submission Summary Section -->
+    <section id="ringkasan-pengajuan" class="summary-section">
+      <div class="container">
+        <div class="summary-section-header">
+          <div>
+            <h2 class="section-heading">RINGKASAN PENGAJUAN</h2>
+            <p class="section-sub">Daftar pengajuan peminjaman aktif yang tercatat secara langsung tanpa memuat ulang halaman.</p>
+          </div>
+          <button type="button" class="btn btn-glass btn-sm" id="btn-reset-demo">Reset Demo</button>
+        </div>
+
+        <!-- Inline Confirmation Banner -->
+        <div class="confirm-banner" id="confirm-banner" hidden role="status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span id="confirm-banner-text">Pengajuan peminjaman berhasil ditambahkan ke ringkasan.</span>
+        </div>
+
+        <!-- Dynamic On-Page Summary Cards -->
+        <div class="submission-grid" id="submission-list"></div>
+
+        <div class="empty-state" id="submission-empty" hidden>
+          <h3>Belum ada pengajuan peminjaman</h3>
+          <p>Silakan pilih fasilitas pada katalog dan kirim formulir peminjaman di atas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>PRASARA &mdash; Sistem Peminjaman Fasilitas Program Studi Sistem Informasi</span>
+      <span class="mono-field">Jam Layanan 07:00 – 18:00 WIB</span>
+    </div>
+  </footer>
+
+  <!-- Printable Receipt Modal -->
+  <div class="modal-backdrop" id="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <div class="receipt-card">
+      <div class="receipt-header">
+        <div>
+          <span class="receipt-kicker">PRASARA // BUKTI PENGAJUAN PEMINJAMAN</span>
+          <h3 id="receipt-title" class="receipt-code">REQ-2026-000</h3>
+        </div>
+        <button type="button" class="icon-btn no-print" id="btn-close-modal" aria-label="Tutup Bukti">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="receipt-body">
+        <div class="receipt-grid">
+          <div class="receipt-field">
+            <span class="receipt-label">Nama Peminjam</span>
+            <span class="receipt-value" id="modal-name">-</span>
+          </div>
+          <div class="receipt-field">
+            <span class="receipt-label">NIM</span>
+            <span class="receipt-value mono-field" id="modal-nim">-</span>
+          </div>
+          <div class="receipt-field receipt-full">
+            <span class="receipt-label">Fasilitas</span>
+            <span class="receipt-value" id="modal-facility">-</span>
+          </div>
+          <div class="receipt-field">
+            <span class="receipt-label">Tanggal Pinjam</span>
+            <span class="receipt-value mono-field" id="modal-date">-</span>
+          </div>
+          <div class="receipt-field">
+            <span class="receipt-label">Waktu &amp; Durasi</span>
+            <span class="receipt-value mono-field" id="modal-time">-</span>
+          </div>
+          <div class="receipt-field receipt-full">
+            <span class="receipt-label">Keperluan</span>
+            <span class="receipt-value" id="modal-purpose">-</span>
+          </div>
+        </div>
+
+        <div class="receipt-note">
+          Tunjukkan bukti pengajuan Prasara ini kepada petugas pengelola sarana prasarana saat pengambilan kunci atau unit.
+        </div>
+      </div>
+
+      <div class="receipt-footer no-print">
+        <button type="button" class="btn btn-glass" id="btn-close-modal-2">Tutup</button>
+        <button type="button" class="btn btn-mint" id="btn-print-receipt">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Cetak Bukti</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+</body>
+</html>
